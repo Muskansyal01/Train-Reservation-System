@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Train Reservation System</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+      color: #f0f0f0;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 2.5em;
+      margin-bottom: 10px;
+      color: #00bfff;
+    }
+
+    p {
+      text-align: center;
+      font-size: 1.2em;
+      margin-bottom: 30px;
+    }
+
+    .container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    button {
+      padding: 10px 20px;
+      border: none;
+      cursor: pointer;
+      background: #007bff;
+      color: white;
+      border-radius: 8px;
+      font-size: 1em;
+      transition: background 0.3s, transform 0.2s;
+    }
+
+    button:hover {
+      background: #0056b3;
+      transform: scale(1.05);
+    }
+
+    #result {
+      background: rgba(0, 0, 0, 0.8);
+      padding: 20px;
+      margin: 30px auto 0;
+      border-radius: 10px;
+      max-width: 600px;
+      font-size: 1.1em;
+      white-space: pre-line;
+      box-shadow: 0 0 10px rgba(0,0,0,0.5);
+    }
+
+    h3 {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 1.5em;
+      color: #00ffcc;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🚆 Train Reservation System</h1>
+  <p>Choose an option to perform array tasks:</p>
+
+  <div class="container">
+    <button onclick="showPassengerList()">1. Passenger List</button>
+    <button onclick="listSeniorCitizens()">2. Senior Citizens</button>
+    <button onclick="makeNamesUppercase()">3. Uppercase Names</button>
+    <button onclick="calculateTotalAge()">4. Total Age</button>
+    <button onclick="calculateTotalAgeReverse()">5. Total Age (Reverse)</button>
+    <button onclick="verifyAdults()">6. Check Adults</button>
+    <button onclick="hasAnyMinor()">7. Check Minors</button>
+    <button onclick="convertSeatArray()">8. Convert Seat Numbers</button>
+    <button onclick="appendExtraPassengers()">9. Add Extra Passengers</button>
+    <button onclick="splitFirstPassenger()">10. Separate First Passenger</button>
+  </div>
+
+  <h3>RESULT:</h3>
+  <div id="result">Result will appear here...</div>
+
+  <script>
+    let names = ['Amrit', 'Rahul', 'Ram', 'Simi', 'Prem'];
+    let ages = [63, 25, 21, 12, 24];
+    let seats = [11, 5, 22, 2, 1];
+    let genders = ['F', 'M', 'M', 'F', 'M'];
+
+    function showResult(text) {
+      document.getElementById("result").innerText = text;
+    }
+
+    function showPassengerList() {
+      let list = names.map((name, i) =>
+        `Passenger: ${name} | Age: ${ages[i]} | Seat: ${seats[i]} | Gender: ${genders[i]}`
+      ).join("\n");
+      showResult(list);
+    }
+
+    function listSeniorCitizens() {
+      let seniors = names.filter((_, i) => ages[i] >= 60);
+      showResult("Senior Citizens: " + (seniors.length ? seniors.join(", ") : "None"));
+    }
+
+    function makeNamesUppercase() {
+      let upper = names.map(name => name.toUpperCase());
+      showResult("Uppercase Names: " + upper.join(", "));
+    }
+
+    function calculateTotalAge() {
+      let sum = ages.reduce((a, b) => a + b, 0);
+      showResult("Total Age: " + sum);
+    }
+
+    function calculateTotalAgeReverse() {
+      let sum = ages.reduceRight((a, b) => a + b, 0);
+      showResult("Total Age (Reverse): " + sum);
+    }
+
+    function verifyAdults() {
+      let allAdults = ages.every(age => age >= 18);
+      showResult(allAdults ? "All passengers are adults." : "Some passengers are not adults.");
+    }
+
+    function hasAnyMinor() {
+      let hasMinor = ages.some(age => age < 18);
+      showResult(hasMinor ? "There is at least one minor." : "No minors found.");
+    }
+
+    function convertSeatArray() {
+      let seatNumbers = Array.from(seats, Number);
+      showResult("Converted Seats: " + seatNumbers.join(", "));
+    }
+
+    function appendExtraPassengers() {
+      let newNames = [...names, "Rahul", "Sita"];
+      showResult("Names after adding: " + newNames.join(", "));
+    }
+
+    function splitFirstPassenger() {
+      let [first, ...rest] = names;
+      showResult(`First Passenger: ${first}\nOther Passengers: ${rest.join(", ")}`);
+    }
+  </script>
+
+</body>
+</html>
